@@ -14,6 +14,7 @@ class CheckRequest(BaseModel):
 class CheckResult(BaseModel):
     """The recorded outcome of a single check."""
 
+    id: int = Field(default=0, description="Sequence number assigned when stored")
     url: str = Field(description="The URL as submitted")
     final_url: str = Field(description="URL actually reached, after any redirects")
     up: bool = Field(description="True when the target answered with a 2xx or 3xx status")
@@ -38,3 +39,10 @@ class ApiErrorResponse(BaseModel):
     """Top-level error body: `{"error": {"code": ..., "message": ...}}`."""
 
     error: ApiError
+
+
+class CheckHistory(BaseModel):
+    """History response: the stored checks plus how many are held in total."""
+
+    total: int = Field(description="Number of checks currently in the history")
+    checks: list[CheckResult] = Field(description="Checks, newest first")
