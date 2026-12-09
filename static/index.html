@@ -8,10 +8,57 @@
 </head>
 <body>
   <main class="wrap">
-    <h1>Uptime Checker</h1>
-    <p class="sub">Submit a URL and see whether it is responding.</p>
-    <p class="status" id="api-status">Checking API&hellip;</p>
+    <header>
+      <h1>Uptime Checker</h1>
+      <p class="sub">Submit a URL to see whether it is responding, and what it serves.</p>
+    </header>
+
+    <form id="check-form" autocomplete="off">
+      <input
+        id="url-input"
+        type="text"
+        name="url"
+        placeholder="example.com"
+        aria-label="URL to check"
+        required
+      />
+      <button id="submit-btn" type="submit">Check</button>
+    </form>
+
+    <p id="message" class="message" hidden></p>
+
+    <section id="result" class="card" hidden>
+      <div class="card-head">
+        <span id="result-pill" class="pill"></span>
+        <a id="result-url" class="result-url" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <dl class="meta">
+        <div><dt>Status</dt><dd id="r-status"></dd></div>
+        <div><dt>Latency</dt><dd id="r-latency"></dd></div>
+        <div><dt>Title</dt><dd id="r-title"></dd></div>
+        <div><dt>Content type</dt><dd id="r-ctype"></dd></div>
+        <div><dt>Size</dt><dd id="r-size"></dd></div>
+        <div><dt>Final URL</dt><dd id="r-final"></dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <div class="history-head">
+        <h2>History</h2>
+        <span id="history-count" class="count"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Result</th><th>URL</th><th>Title</th><th>Latency</th><th>When</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <p id="history-empty" class="empty" hidden>No checks yet. Submit a URL above.</p>
+    </section>
   </main>
+
   <script src="/static/app.js"></script>
 </body>
 </html>

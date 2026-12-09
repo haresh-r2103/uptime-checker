@@ -1,6 +1,6 @@
 """Uptime Checker — application entrypoint.
 
-Module 3: checks are recorded in the in-memory store and exposed as history.
+Module 4: the static frontend consumes both check endpoints.
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 app = FastAPI(
     title="Uptime Checker",
     description="Submit a URL, see whether it responds, and review the check history.",
-    version="0.3.0",
+    version="1.0.0",
 )
 
 

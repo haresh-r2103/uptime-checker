@@ -20,6 +20,15 @@ Open http://127.0.0.1:8000
 
 | Method | Path      | Purpose                    |
 | ------ | --------- | -------------------------- |
-| GET    | `/health` | Liveness probe             |
-| GET    | `/`       | Frontend page              |
-| GET    | `/docs`   | Interactive API docs       |
+| POST   | `/api/checks` | Check a URL. `{"url": "..."}` -> `201` with the record.<br>`422` invalid URL, `502` target unreachable |
+| GET    | `/api/checks` | Check history, newest first. `?limit=1..200` (default 50)<br>`422` limit out of range |
+| GET    | `/health`     | Liveness probe |
+| GET    | `/`           | Frontend page |
+| GET    | `/docs`       | Interactive API docs |
+
+All errors share one shape: `{"error": {"code": "...", "message": "..."}}`
+
+## Storage
+
+History lives in a `deque(maxlen=200)` in process memory — no database. It is
+cleared by a restart, a redeploy, or Render free-tier idle spin-down.
